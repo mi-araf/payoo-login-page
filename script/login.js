@@ -15,6 +15,9 @@ document.getElementById("login-btn").addEventListener('click', function () {
     if (contactNumber == "01234567890" && pin == '1234') {
         // 3.1. true:::>> alter> homepage
         alert('login Success!!!!');
+
+        // window.location.replace('/home.html');
+        window.location.assign('/home.html');   // age jei page e chilam, sheta history te thakbe
     } else { 
         // 3.2. false:::>> alter> return
         alert('login failed');
