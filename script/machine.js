@@ -11,7 +11,7 @@ function getValueFromInput(id) {
 function getBalance() {
     const balanceElement = document.getElementById('balance');
     const balance = balanceElement.innerText;
-    console.log("current balance", balance);
+    console.log("current balance", Number(balance));
     return Number(balance);
 }
 
