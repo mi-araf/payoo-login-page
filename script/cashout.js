@@ -27,6 +27,23 @@ document.getElementById('cashout-btn').addEventListener('click', function () {
         // alert('cashout successfull');
         // document.getElementById('balance').innerText = newBalance;
         setBalance(newBalance);
+
+        // to save the transaction history
+        // 1. "history-container" dhore niye asho
+        const history = document.getElementById("history-container");
+
+        // 2. create a new div (as a element)
+        const newHistory = document.createElement('div');
+
+        // 3. innerHtml add in a new div
+        newHistory.innerHTML = `
+        <div class="transaction-card p-5 bg-base-100">
+            Cash Out ${cashoutAmount} taka Success
+            for account ${cashoutNumber} at ${new Date()}
+        </div>
+        `
+        // 4. append new div in "history-container"
+        history.append(newHistory);
     } else {
         // 5.2 false::> alert error:- return
         alert('invalid pin');

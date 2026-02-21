@@ -29,7 +29,7 @@
 <body class="min-h-screen max-w-md bg-base-100 bg-base-300 mx-auto ">
 
     <header class="bg-[#ffffffd2] rounded-b-2xl">
-        <section class="border-b-2 border-gray-200 sticky top-0 glass backdrop-blur-lg">
+        <section class="border-b-2 border-gray-200 sticky top-0 z-20 glass backdrop-blur-lg">
             <section class="w-11/12 mx-auto py-3 flex justify-between items-center">
                 <div class="left flex gap-1">
                     <div class="logo w-[60px]">
@@ -51,26 +51,26 @@
             <p class="text-neutral/50">Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
 
             <div class="buttons grid grid-cols-3 gap-4">
-                <button class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <button onclick="showOnly('add-money')" class="btn flex-col h-full py-4 btn-primary btn-soft">
                     <img src="./assets/opt-1.png" alt="">
                     <p class="text-neutral/70">Add Money</p>
                 </button>
-                <button class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <button onclick="showOnly('cashout')" class="btn flex-col h-full py-4 btn-primary btn-soft">
                     <img src="./assets/opt-2.png" alt="">
                     <p class="text-neutral/70">Cashout</p>
                 </button>
-                <button class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <button onclick="showOnly()" class="btn flex-col h-full py-4 btn-primary btn-soft">
                     <img src="./assets/opt-3.png" alt="">
                     <p class="text-neutral/70">Send Money</p>
-                <button class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <button onclick="showOnly()" class="btn flex-col h-full py-4 btn-primary btn-soft">
                         <img src="./assets/opt-4.png" alt="">
                         <p class="text-neutral/70">Get Bonus</p>
                 </button>
-                <button class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <button onclick="showOnly()" class="btn flex-col h-full py-4 btn-primary btn-soft">
                     <img src="./assets/opt-5.png" alt="">
                     <p class="text-neutral/70">Pay Bill</p>
                 </button>
-                <button class="btn flex-col h-full py-4 btn-primary btn-soft">
+                <button onclick="showOnly('history')" class="btn flex-col h-full py-4 btn-primary btn-soft">
                     <img src="./assets/opt-6.png" alt="">
                     <p class="text-neutral/70">Transactions</p>
                 </button>
@@ -79,7 +79,7 @@
 	</header>
 
     <!-- add momey section -->
-    <section id="add-money" class="w-11/12 mx-auto py-6 pb-9">
+    <section id="add-money" class="w-11/12 mx-auto py-6 pb-9 ">
         <h2 class="text-[18px] font-semibold mb-4">Add Money</h2>
         <div class="card bg-base-100 w-full shadow rounded-2xl">
             <div class="card-body">
@@ -112,16 +112,25 @@
             <div class="card-body">
                 <fieldset class="fieldset">
                 <label class="label text-neutral font-medium">Agent Number</label>
-                <input id="cashout-number" maxlength="11" minlength="11" type="text" class="input rounded-full bg-base-200 w-full" placeholder="Enter 11 digit number" value="01234567890"/>
+                <input id="cashout-number" maxlength="11" minlength="11" type="text" class="input rounded-full bg-base-200 w-full border-none outline-none shadow-none" placeholder="Enter 11 digit number" value="01234567890"/>
                 <label class="label text-neutral font-medium mt-3">Amount Number</label>
-                <input id="amount-number" type="number" class="input rounded-full bg-base-200 w-full" placeholder="Enter amount to withdraw"/>
+                <input id="amount-number" type="number" class="input rounded-full bg-base-200 w-full  border-none outline-none shadow-none" placeholder="Enter amount to withdraw"/>
 
                 <label class="label text-neutral font-medium mt-3">Pin Number</label>
-                <input id="cashout-pin" maxlength="4" minlength="4" type="password" class="input rounded-full bg-base-200 w-full" placeholder="Enter 4 Digit Pin number" />
+                <input id="cashout-pin" maxlength="4" minlength="4" type="password" class="input rounded-full bg-base-200 w-full  border-none outline-none shadow-none" placeholder="Enter 4 Digit Pin number" />
                 <button id="cashout-btn" class="btn btn-primary mt-4 rounded-full">Withdraw Money</button>
                 </fieldset>
             </div>
         </div>
+    </section>
+
+    <!-- Transaction History section -->
+    <section id="history" class="w-11/12 mx-auto py-6 pb-14 hidden">
+        <h2 class="text-[18px] font-semibold mb-4">Transaction History</h2>
+
+        <div class="space-y-5" id="history-container">
+            <!-- <div class="transaction-card p-5 bg-base-100"></div> -->
+        </div>    
     </section>
 
 
