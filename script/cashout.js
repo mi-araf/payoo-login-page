@@ -1,5 +1,41 @@
 document.getElementById('cashout-btn').addEventListener('click', function () {
     // 1. get the agent number & validate
+    const cashoutNumber = getValueFromInput('cashout-number');
+    if (cashoutNumber.length != 11) {
+        alert("Invalid number");
+        return;
+    }
+
+    // 2. get the amount
+    const cashoutAmount = getValueFromInput('amount-number');
+
+    // 3. get current balance
+    const currentBalance = getBalance();
+
+    // 4. calculate new balance
+    const newBalance = currentBalance - Number(cashoutAmount);
+    if (newBalance < 0) {
+        alert("invalid Number");
+        return;
+    }
+    console.log(newBalance);
+
+    // 5. get the PIN & verify
+    const pin = getValueFromInput('cashout-pin');
+    if (pin === '1234') {
+        // 5.1 true::> alert:- set balance
+        // alert('cashout successfull');
+        // document.getElementById('balance').innerText = newBalance;
+        setBalance(newBalance);
+    } else {
+        // 5.2 false::> alert error:- return
+        alert('invalid pin');
+        return;
+    }
+})
+
+/* document.getElementById('cashout-btn').addEventListener('click', function () {
+    // 1. get the agent number & validate
     const cashoutNumberInput = document.getElementById('cashout-number');
     const cashoutNumber = cashoutNumberInput.value;
     console.log(cashoutNumber);
@@ -13,7 +49,7 @@ document.getElementById('cashout-btn').addEventListener('click', function () {
     const cashoutAmount = cashoutAmountInput.value;
     console.log(cashoutAmount);
 
-    // 3. get current balance, validate, convert to number
+    // 3. get current balance
     const balanceElement = document.getElementById('balance');
     const balance = balanceElement.innerText;
     console.log(balance);
@@ -38,4 +74,4 @@ document.getElementById('cashout-btn').addEventListener('click', function () {
         alert('invalid pin');
         return;
     }
-})
+}) */
